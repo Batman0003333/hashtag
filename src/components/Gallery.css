@@ -1,0 +1,74 @@
+.photo-gallery {
+  width: 90%;
+  margin: 100px auto 150px;
+}
+
+.gallery-Header{
+    font-size: 50px;
+    text-align: center;
+    background: linear-gradient(
+    to right,
+    rgb(162, 162, 162) 0%,
+    rgb(255, 255, 255) 100%
+  );
+    -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 20px;
+}
+
+.gallery-grid {
+  display: grid;
+  gap: 25px;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 300px);
+  /* The grid-area names are defined here for the desktop layout */
+  grid-template-areas:
+    "a a b b"
+    "c d d g"
+    "e f f f";
+}
+
+.item {
+  background-size: cover;
+  background-position: center;
+  background-color: #333; /* Placeholder color if image is slow to load */
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+}
+
+.item:hover {
+  transform: scale(1.05);
+  z-index: 10;
+  box-shadow: 0 19px 38px rgba(0,0,0,0.30), 0 15px 12px rgba(0,0,0,0.22);
+}
+
+/* --- MOBILE & TABLET STYLES --- */
+@media (max-width: 768px) {
+  .gallery-grid {
+    /* --- THIS IS THE FIX --- */
+    /* We are changing the display mode entirely for mobile. */
+    display: block;
+  }
+
+  .item {
+    height: 300px;
+    /* Add a margin to create space between stacked items */
+    margin-bottom: 20px;
+  }
+}
+
+/* --- SMALL MOBILE STYLES --- */
+@media (max-width: 480px) {
+  .item {
+    height: 250px;
+  }
+
+    .gallery-Header {
+    font-size: 30px;
+    padding: 0 10px;
+  }
+}
